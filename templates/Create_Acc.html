@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <a href="{{ url_for('home') }}" class="back-home-btn">العودة</a>
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="شعار" class="logo">
+            <h2 class="page-title">انشاء حساب</h2>
+        
+              <!-- ✅ Flash message block -->
+              {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                  <div class="flash-messages">
+                      {% for category, message in messages %}
+                          <div class="flash {{ category }}">{{ message }}</div>
+                      {% endfor %}
+                  </div>
+              {% endif %}
+          {% endwith %}
+
+          <!-- ✅ Updated form -->
+    
+              <div class="input-group">
+                  
+                  <span class="icon"><img src="{{ url_for('static', filename='images/profile.png') }}" height="15" width="15"></span>
+              </div>
+
+            <form id="register-form" action="{{ url_for('register') }}" method="POST">
+                <!-- اختيار نوع الحساب -->
+                <div class="account-type">
+                    <label>
+                        <input type="radio" name="account-type" value="user" checked>
+                        مستخدم
+                    </label>
+                    <label>
+                        <input type="radio" name="account-type" value="expert">
+                        خبير
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="username" name="username" placeholder="اسم المستخدم" required>
+                    <span class="icon">
+                        <img src="{{ url_for('static', filename='images/profile.png') }}" height="15" width="15">
+                    </span>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="email" name="email" placeholder="البريد الإلكتروني" required>
+                    <span class="icon">
+                        <img src="{{ url_for('static', filename='images/mail.png') }}" height="15" width="15">
+                    </span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" name="password" placeholder="كلمة المرور" required>
+                    <span class="icon">
+                        <img src="{{ url_for('static', filename='images/unlock.png') }}" height="15" width="15">
+                    </span>
+                    <span class="toggle-password">
+                        <img src="{{ url_for('static', filename='images/eyebrow.png') }}" height="15" width="15" id="togglePassword">
+                    </span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="تأكيد كلمة المرور" required>
+                    <span class="icon">
+                        <img src="{{ url_for('static', filename='images/key.png') }}" height="15" width="15">
+                    </span>
+                </div>
+
+                <div class="remember-me">
+                    <label for="remember">تذكرني</label>
+                    <input type="checkbox" id="remember" name="remember">
+                </div>
+
+                <br/>
+                <button type="submit" class="login-btn">إنشاء حساب</button>
+            </form>
+
+            <div class="divider"><span>إنشاء حساب باستخدام</span></div>
+
+            <div class="social-icons">
+                <a href="#"><img src="{{ url_for('static', filename='images/facebook.png') }}" height="18" width="18" alt="Facebook"></a>
+                <a href="#"><img src="{{ url_for('static', filename='images/google.png') }}" height="18" width="18" alt="Google"></a>
+                <a href="#"><img src="{{ url_for('static', filename='images/apple.png') }}" height="18" width="18" alt="Apple"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-background"></div>
+
+    <script src="{{ url_for('static', filename='auth.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة الخبير</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+<body class="expert-body">
+    <div class="expert-container">
+        <h2>مرحبًا بك، خبير!</h2>
+        
+        <form id="content-form" method="POST" action="{{ url_for('add_plant') }}" enctype="multipart/form-data">
+            <label for="name">اسم النبتة:</label>
+            <input type="text" name="name" required><br>
+        
+            <label for="type">نوع النبتة:</label>
+            <input type="text" name="type"><br>
+        
+            <label for="description">وصف النبتة:</label>
+            <textarea name="description" rows="4" required></textarea><br>
+        
+            <label for="image">صورة النبتة:</label>
+            <input type="file" name="image" accept="image/*" required><br>
+        
+            <button type="submit" class="publish-btn">نشر النبات</button>
+        </form>
+
+        <div class="button-group">
+            <a href="{{ url_for('home') }}" class="nav-btn">العودة للصفحة الرئيسية</a>
+            <a href="{{ url_for('logout') }}" class="nav-btn logout">تسجيل الخروج</a>
+            <a href="{{ url_for('review_plants') }}" class="nav-btn">مراجعة المحتوى قبل النشر</a>
+            
+        </div>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="flashes">
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+  
+</body>
+</html>

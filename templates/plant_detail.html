@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ plant.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <header class="plant-header">
+        <a href="{{ url_for('home') }}" class="back-btn">الرجوع</a>
+        <h1 class="plant-title">{{ plant.name }}</h1>
+    </header>
+
+    <section class="plant-detail">
+        <div class="plant-content">
+            <img src="{{ url_for('static', filename=plant.image) }}" alt="{{ plant.name }}">
+            <div class="description">{{ plant.description | safe }}</div>
+        </div>
+    </section>
+
+    <footer class="plant-footer">
+        <p>© 2025 جميع الحقوق محفوظة | موقع شتلة</p>
+    </footer>
+
+</body>
+</html>

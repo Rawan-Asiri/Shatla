@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مراجعة النباتات</title>
+    <style>
+        body { font-family: Arial; background-color: #f4f4f4; text-align: center; direction: rtl; }
+        .plant-box {
+            background: white; padding: 20px; margin: 20px auto; border-radius: 10px;
+            width: 90%; max-width: 500px; box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .plant-box img { max-width: 100%; border-radius: 8px; margin-bottom: 10px; }
+        .approve-btn {
+            background-color: #4CAF50; color: white; padding: 10px 15px; border: none;
+            border-radius: 8px; cursor: pointer; margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>النباتات في انتظار الموافقة</h2>
+    {% for plant in plants %}
+    <div class="plant-box">
+        <h3>{{ plant.name }}</h3>
+        <p>{{ plant.description }}</p>
+        <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+        <br>
+        <a class="approve-btn" href="{{ url_for('approve_plant', plant_id=plant.id) }}">الموافقة على النبتة</a>
+    </div>
+    {% endfor %}
+</body>
+</html>

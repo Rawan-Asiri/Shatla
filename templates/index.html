@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شتلة</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css')}}"> <!--cssربط مع -->
+    <script defer src="{{ url_for('static', filename='main.js')}}"></script> <!--Jsربط مع-->
+
+</head>
+<body>
+    
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static',filename='images/logo.png')}}" alt="شعار الموقع">
+        </div>
+       
+        <form class="search-bar" action="{{ url_for('search_by_name') }}" method="GET">
+            <button type="submit">
+              <img src="{{ url_for('static', filename='images/search.png') }}" height="20px" width="20px">
+            </button>
+            <input type="text" name="query" placeholder="أدخل اسم النبتة للبحث عنها" required>
+          </form>
+        
+        <a href="{{url_for('login')}}" class="login-btn">تسجيل الدخول</a> <!--ربط مع صفحة تسجيل الدخول-->
+        <button id="category-btn">☰</button><!--القائمة الجانبية للفئات-->
+      
+<div id="category-menu"class="hidden">
+    <ul>
+            <li><a href="{{ url_for('show_plants_by_type', plant_type='صحراوية') }}">النباتات الصحراوية</a></li>
+            <li><a href="{{ url_for('show_plants_by_type', plant_type='عطرية') }}">النباتات العطرية</a></li>
+            <li><a href="{{ url_for('show_plants_by_type', plant_type='علاجية') }}">   النباتات العلاجية</a></li>
+            <li><a href="{{ url_for('show_plants_by_type', plant_type='حولية') }}">  النباتات الحولية والحبوب</a></li>
+            <li><a href="{{ url_for('show_plants_by_type', plant_type='مناسبة للمنطقة') }}">نباتات تتناسب مع مناخ المنطقة</a></li>
+        </ul>
+        </div>
+    </header>
+   <!--واجهة الموقع-->
+   <section id="about"></section>
+    <section class="hero">
+     <div class="content"> 
+            <h1>جمال الطبيعة بين يديك</h1>
+            <p class="main-text">تعرف على نباتات محايل عسير وضواحيها<br>
+                <br>, خصائصها, وأفضل طرق العناية بها.</p><br>
+            <p class="info">. معلومات عالية الثقة من أفضل الخبراء في مجال الزراعة.</p>
+        </div>
+    </section>
+
+   
+
+
+    <!--اكتشاف النباتات-->
+    <section id="plants"></section>
+   <div class="explore--section"></div>
+        <h2 class="section-titel">استكشف النباتات</h2>
+        <section class="plant-container">
+
+         
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=1) }}">
+                <img src="{{ url_for('static', filename='images/sheeh.jpg') }}" alt="الشيح">
+                <p>الشيح</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=2) }}">
+                <img src="{{ url_for('static', filename='images/naanaa.jpg') }}" alt="نعناع">
+                <p>نعناع</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=3) }}">
+                <img src="{{ url_for('static', filename='images/rayhan.jpg') }}" alt="ريحان">
+                <p>ريحان</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=4) }}">
+                <img src="{{ url_for('static', filename='images/Sakab.jpeg') }}" alt="السكب">
+                <p>السكب</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=5) }}">
+                <img src="{{ url_for('static', filename='images/Alberk.jpeg') }}" alt="البرك">
+                <p>البرك</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=6) }}">
+                <img src="{{ url_for('static', filename='images/Hena.jpeg') }}" alt="الحناء">
+                <p>الحناء</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=7) }}">
+                <img src="{{ url_for('static', filename='images/Seder.jpeg') }}" alt="السدر">
+                <p>السدر</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=8) }}">
+                <img src="{{ url_for('static', filename='images/Shaqab.jpeg') }}" alt="الشقب">
+                <p>الشقب</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=9) }}">
+                <img src="{{ url_for('static', filename='images/Samar.jpeg') }}" alt="السَّمُر">
+                <p>السَّمُر</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=10) }}">
+                <img src="{{ url_for('static', filename='images/Oshar.jpeg') }}" alt="العُشَر">
+                <p>العُشَر</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=11) }}">
+                <img src="{{ url_for('static', filename='images/MANGA.jpeg') }}" alt="مانجو">
+                <p>مانجو</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=12) }}">
+                <img src="{{ url_for('static', filename='images/sabar.jpg') }}" alt="الصبار">
+                <p>الصبار</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=13) }}">
+                <img src="{{ url_for('static', filename='images/shar.jpeg') }}" alt="الشار">
+                <p>الشار</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        
+            
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=14) }}">
+                <img src="{{ url_for('static', filename='images/Kadi.jpeg') }}" alt="الكادي">
+                <p>الكادي</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=15) }}">
+                <img src="{{ url_for('static', filename='images/Shura.jpeg') }}" alt="شوراء">
+                <p>الشوراء</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=16) }}">
+                <img src="{{ url_for('static', filename='images/FOLL.jpeg') }}" alt="فل">
+                <p>فل</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=17) }}">
+                <img src="{{ url_for('static', filename='images/JHNAMEAH.jpg') }}" alt="جهنمية">
+                <p>الجهنمية</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=18) }}">
+                <img src="{{ url_for('static', filename='images/Shaaer.jpeg') }}" alt="الشعير">
+                <p>الشعير</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=19) }}">
+                <img src="{{ url_for('static', filename='images/Talh.jpeg') }}" alt="طلح">
+                <p>طلح</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=20) }}">
+                <img src="{{ url_for('static', filename='images/Qamh1.jpeg') }}" alt="القمح">
+                <p>القمح</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=21) }}">
+                <img src="{{ url_for('static', filename='images/Arj.jpeg') }}" alt="العرج">
+                <p>العرج</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=22) }}">
+                <img src="{{ url_for('static', filename='images/Alf.jpeg') }}" alt="العلف">
+                <p>العلف</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=23) }}">
+                <img src="{{ url_for('static', filename='images/Almarak.jpeg') }}" alt="مرخ">
+                <p>المرخ</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=24) }}">
+                <img src="{{ url_for('static', filename='images/Shadakh.jpeg') }}" alt="الشدخ">
+                <p>الشدخ</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=25) }}">
+                <img src="{{ url_for('static', filename='images/Aldken.jpeg') }}" alt="الدخن">
+                <p>الدخن</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+       
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=26) }}">
+                <img src="{{ url_for('static', filename='images/Jalljelan.jpeg') }}" alt="جلجلان">
+                <p>الجلجلان</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=27) }}">
+                <img src="{{ url_for('static', filename='images/Algalaf.jpeg') }}" alt="الغلف">
+                <p>الغلف</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=28) }}">
+                <img src="{{ url_for('static', filename='images/Albajedh.jpeg') }}" alt="بجيدة">
+                <p>بجيدة</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+        <div class="plant-card">
+            <a href="{{ url_for('plant_detail', plant_id=29) }}">
+                <img src="{{ url_for('static', filename='images/Basham.jpeg') }}" alt="بشام">
+                <p>البشام</p>
+                <a class ="info-icon">
+                    <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                    {% for plant in plants %}
+                    <div class="plant-card">
+                        <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                            <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                            <p>{{ plant.name }}</p>
+                        </a>
+                    </div>
+                    {% endfor %}
+            </a>
+        </div>
+
+
+                <div class="plant-card">
+                    <a href="{{ url_for('plant_detail', plant_id=30) }}">
+                        <img src="{{ url_for('static', filename='images/shazab.jpg') }}" alt="الشذاب">
+                        <p>الشيح</p>
+                        <a class ="info-icon">
+                            <img src="{{ url_for('static',filename='images/menu-icon.jpeg') }}" alt="معلومات">
+                            {% for plant in plants %}
+                            <div class="plant-card">
+                                <a href="{{ url_for('plant_detail', plant_id=plant.id) }}">
+                                    <img src="{{ url_for('static', filename='images/' + plant.image) }}" alt="{{ plant.name }}">
+                                    <p>{{ plant.name }}</p>
+                                </a>
+                            </div>
+                            {% endfor %}
+                    </a>
+                </div>
+    </section>
+
+
+  <!--اراء العملاء-->
+  <section id="reviews"></section>
+<div class="container">
+    <h2>آراء مستخدمين موقع شتلة</h2>
+    <div class="comments">
+        <div class="comment-box">
+            <div class="comment-header">
+                <img src="{{url_for('static',filename='images/bg-user.jfif')}}" alt="خالد">
+                <strong>خالد</strong>
+            </div>
+            <p>موقع شتلة رائع جدًا! أخيرًا وجدت مكانًا يجمع معلومات دقيقة عن النباتات الصلبة في محايل عسير.</p>
+            <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="comment-box">
+            <div class="comment-header">
+                <img src="{{url_for('static',filename='images/bg-user.jfif')}}" alt="ريم">
+                <strong>ريم</strong>
+            </div>
+            <p>كمحبة للزراعة، أعجبني تنوع المعلومات في الموقع وساعدني كثيرًا في معرفة التربة المناسبة.</p>
+            <div class="stars">★★★★☆</div>
+        </div>
+
+        <div class="comment-box">
+            <div class="comment-header">
+                <img src="{{url_for('static',filename='images/bg-user.jfif')}}" alt="سعد">
+                <strong>سعد</strong>
+            </div>
+            <p>خدمة ممتازة ومعلومات غنية عن الزراعة المنزلية. أتمنى إضافة قسم للاستشارات المباشرة.</p>
+            <div class="stars">★★★★☆</div>
+        </div>
+
+        <div class="comment-box">
+            <div class="comment-header">
+                <img src="{{url_for('static',filename='images/bg-user.jfif')}}" alt="محمد">
+                <strong>محمد</strong>
+            </div>
+            <p>لم اكن اتوقع ان تحتوي منطقتي على هذه النباتات الجميلة شكرا لك موقع شتلة!.</p>
+            <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="comment-box">
+            <div class="comment-header">
+                <img src="{{url_for('static',filename='images/bg-user.jfif')}}" alt="هند">
+                <strong>هند</strong>
+            </div>
+            <p>محتوى الموقع مفيد ومفصل، خاصة عن النباتات التي تتحمل أجواء عسير.</p>
+            <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="comment-box">
+            <div class="comment-header">
+                <img src="{{url_for('static',filename='images/bg-user.jfif')}}" alt="رهف">
+                <strong>رهف</strong>
+            </div>
+            <p>موقع مفيد وجميل جدا لقد تحمست لزيارة منطقة محايل عسير لرؤية هذة النباتات.</p>
+            <div class="stars">★★★★★</div>
+        </div>
+    </div>
+</div>
+
+<!--صندوق الاشتراكات بالبريد الالكتروني-->
+<form id="subscription-form" action="{{ url_for('subscribe') }}" method="POST"></form>
+<div class="subscription-box">
+    <h2>اشترك في نشرتنا البريدية</h2>
+    <p>اشترك الآن لتصلك أحدث المعلومات عن النباتات في محايل عسير وضواحيها!</p>
+    <form id="subscription-form">
+        <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني" required>
+        <button type="submit">اشترك</button>
+    </form>
+    <p id="message"></p>
+</div>
+
+<!--التذييل-->
+<footer class="site-footer"> 
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>عن شتلة</h3>
+        <p>شتلة هو موقع يهتم بالنباتات والعناية بها،<br>
+             ويوفر معلومات مفيدة لمحبي الزراعة المنزلية.</p>
+      </div>
+      <div class="footer-column">
+        <h3>روابط سريعة</h3>
+        <ul>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#plants">النباتات</a></li>
+            <li><a href="#reviews">آراء العملاء</a></li>
+            <li><a href="#subscription-form">تواصل معنا</a></li>
+         
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>تابعنا</h3>
+        <div class="social-icons">
+            <a href="#"><img src="{{url_for('static',filename='images/instagram.png')}}" alt="Instagram"></a>
+            <a href="#"><img src="{{url_for('static',filename='images/twitter.png')}}" alt="X"></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 جميع الحقوق محفوظة|موقع شتلة
+    </div>
+   </footer>
+   
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نباتات {{ type }}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css')}}"> <!--cssربط مع -->
+</head>
+<body>
+    <header class="page-header">
+        <a href="{{ url_for('home') }}" class="back-link">العودة</a>
+
+        <h1 class="page-title">نبات {{ type }}</h1>
+    
+    </header>
+   
+    {% if plants %}
+        <section class="plant-container">
+   
+
+            {% for plant in plants %}
+<div class="plant-card">
+    
+    <img src="{{ '/static/images/' + plant.image if not plant.image.startswith('images/') else '/static/' + plant.image }}"
+     alt="{{ plant.name }}">
+    <h3>{{ plant.name }}</h3>
+
+    <div class="card-description">{{ plant.description | paragraphs | safe }}</div>
+</div>
+{% endfor %}
+        </section>
+    {% else %}
+        <p class="empty-message">لا توجد نباتات من هذا النوع حالياً.</p>
+    {% endif %}
+
+</body>
+</html>
